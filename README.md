@@ -23,7 +23,7 @@ The API tests run through Nginx. The persistence test writes a task, recreates t
 
 ## Publishing
 
-Set repository Actions secrets DOCKERHUB_USERNAME, DOCKERHUB_TOKEN (write access) and POSTGRES_PASSWORD. Use dedicated public Docker Hub repositories mse2-ssed-frontend and mse2-ssed-backend. Push to main or run the workflow manually. Missing secrets stop publication after local runner tests. Both v1 and latest are refreshed on each successful publish. The workflow verifies registry manifests and tests a fresh deployment on the temporary runner. Only the disposable runner volumes are deleted.
+Set repository Actions secrets DOCKERHUB_USERNAME, DOCKERHUB_TOKEN (write access) and POSTGRES_PASSWORD. Use dedicated public Docker Hub repositories mse2-ssed-frontend and mse2-ssed-backend. Push to main or run the workflow manually. The deployment file is tested first with local images and no registry pulls. Missing secrets stop publication after runner tests. Both v1 and latest are refreshed on each successful publish. The workflow verifies registry manifests and tests a fresh deployment on the temporary runner. Only the disposable runner volumes are deleted.
 
 ## Image-only deployment
 

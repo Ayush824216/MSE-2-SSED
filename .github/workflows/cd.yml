@@ -32,6 +32,16 @@ jobs:
         run: docker compose build backend
       - name: Test networking, API, persistence and recovery
         run: bash scripts/verify.sh
+      - name: Verify deployment file using only runner-local images
+        run: |
+          for service in frontend backend; do
+            docker tag "$(docker compose images -q "$service" | head -1)" "runnerlocal/mse2-ssed-$service:latest"
+          done
+          docker compose down -v
+          export DOCKERHUB_USERNAME=runnerlocal
+          export COMPOSE_FILE=docker-compose.deploy.yml
+          docker compose up --pull never --no-build -d --wait
+          bash scripts/verify.sh
       - name: Check publishing credentials
         env:
           TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -49,7 +59,7 @@ jobs:
         run: |
           for service in frontend backend; do
             image="$DOCKERHUB_USERNAME/mse2-ssed-$service"
-            id=$(docker compose images -q "$service" | head -1)
+            id="runnerlocal/mse2-ssed-$service:latest"
             for tag in v1 latest; do
               docker tag "$id" "$image:$tag"
               docker push "$image:$tag"
